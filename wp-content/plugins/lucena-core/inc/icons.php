@@ -17,6 +17,8 @@ function lucena_icon_paths(): array {
 		'search'    => '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
 		'arrow'     => '<path d="M5 12h14M13 6l6 6-6 6"/>',
 		'back'      => '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+		'pause'     => '<path d="M9 6v12M15 6v12"/>',
+		'play'      => '<path d="M8 5.5v13l10-6.5z"/>',
 		'chevron'   => '<path d="M6 9l6 6 6-6"/>',
 		'close'     => '<path d="M6 6l12 12M18 6L6 18"/>',
 		'document'  => '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',

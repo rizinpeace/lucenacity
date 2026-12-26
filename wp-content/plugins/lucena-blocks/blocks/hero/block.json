@@ -5,7 +5,7 @@
   "title": "Hero",
   "category": "lucena",
   "icon": "cover-image",
-  "description": "Large opening section with a headline, two buttons and a photo.",
+  "description": "Large opening section with a headline, two buttons and a photo. Add more slides to turn it into a slider.",
   "textdomain": "lucena-blocks",
   "attributes": {
     "eyebrow": {
@@ -43,6 +43,25 @@
     "note": {
       "type": "string",
       "default": ""
+    },
+    "slides": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object"
+      }
+    },
+    "autoplay": {
+      "type": "boolean",
+      "default": true
+    },
+    "seconds": {
+      "type": "number",
+      "default": 7
+    },
+    "focus": {
+      "type": "string",
+      "default": "bottom"
     }
   },
   "supports": {

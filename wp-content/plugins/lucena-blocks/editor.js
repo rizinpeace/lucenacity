@@ -1,6 +1,6 @@
 /* Editor controls for every Lucena block. Each block lists its fields; the preview is the real front-end output. */
 ( function ( wp, config ) {
-	const { createElement: el, Fragment } = wp.element;
+	const { createElement: el, Fragment, useState } = wp.element;
 	const { registerBlockType } = wp.blocks;
 	const { InspectorControls, MediaUpload, MediaUploadCheck, useBlockProps } = wp.blockEditor;
 	const { PanelBody, TextControl, TextareaControl, SelectControl, ToggleControl, RangeControl, Button, Disabled } = wp.components;
@@ -15,8 +15,10 @@
 	const icon = { name: 'icon', label: 'Icon', type: 'icon' };
 	const note = text( 'note', 'Staff note', 'Shown only while "content needed" labels are on.' );
 
+	const heroFields = [ text( 'eyebrow', 'Small text above the headline' ), area( 'heading', 'Headline', 'Best under 70 characters.' ), area( 'text', 'Supporting text' ), { name: 'imageId', label: 'Photo', type: 'image', help: 'Landscape, at least 1920 pixels wide.' }, { name: 'focus', label: 'Part of the photo to keep in view', type: 'select', options: [ { label: 'Middle', value: '' }, { label: 'Top', value: 'top' }, { label: 'Bottom', value: 'bottom' } ] }, text( 'buttonLabel', 'First button' ), link( 'buttonUrl', 'First button link' ), text( 'button2Label', 'Second button' ), link( 'button2Url', 'Second button link' ) ];
+
 	const blocks = {
-		hero: [ text( 'eyebrow', 'Small text above the headline' ), area( 'heading', 'Headline', 'Best under 70 characters.' ), area( 'text', 'Supporting text' ), { name: 'imageId', label: 'Photo', type: 'image', help: 'Landscape, at least 1920 pixels wide.' }, text( 'buttonLabel', 'First button' ), link( 'buttonUrl', 'First button link' ), text( 'button2Label', 'Second button' ), link( 'button2Url', 'Second button link' ), note ],
+		hero: [ ...heroFields, note, { name: 'autoplay', label: 'Change slides automatically', type: 'toggle' }, number( 'seconds', 'Seconds on each slide', 5, 20 ), { name: 'slides', type: 'items', fields: heroFields, max: 5, titleKey: 'heading', one: 'slide', addFirst: true, help: 'Add slides to turn this into a slider. New slides appear below the first one. A slide with only a photo keeps the first slide’s words.' } ],
 		'quick-links': [ text( 'title', 'Heading' ), items( [ text( 'label', 'Label' ), link( 'url', 'Link' ), icon ], 8 ) ],
 		projects: [ text( 'title', 'Heading' ), area( 'text', 'Introduction' ), number( 'count', 'How many to show', 3, 24 ) ],
 		news: [ text( 'title', 'Heading' ), number( 'count', 'How many to show', 1, 7 ) ],
@@ -49,6 +51,20 @@
 		}
 	}
 
+	function AddItem( { field, value, onChange } ) {
+		const list = Array.isArray( value ) ? value : [];
+		return el( PanelBody, null,
+			field.help ? el( 'p', null, field.help ) : null,
+			el( Button, { variant: 'primary', disabled: list.length >= field.max, onClick: () => onChange( [ ...list, { [ field.titleKey || 'label' ]: '' } ] ) }, 'Add a ' + ( field.one || 'link' ) )
+		);
+	}
+
+	/** Remembers its own open state, so it doesn't fold shut when the first letter of a title is typed. */
+	function ItemPanel( { title, startOpen, children } ) {
+		const [ opened, setOpened ] = useState( startOpen );
+		return el( PanelBody, { title, opened, onToggle: () => setOpened( ! opened ) }, children );
+	}
+
 	function Items( { field, value, onChange } ) {
 		const list = Array.isArray( value ) ? value : [];
 		const replace = ( index, change ) => onChange( list.map( ( item, i ) => ( i === index ? { ...item, ...change } : item ) ) );
@@ -57,14 +73,15 @@
 			[ next[ index ], next[ index + step ] ] = [ next[ index + step ], next[ index ] ];
 			onChange( next );
 		};
+		const titleKey = field.titleKey || 'label';
 		return el( Fragment, null,
-			list.map( ( item, index ) => el( PanelBody, { key: index, title: item.label || 'New link', initialOpen: ! item.label },
+			list.map( ( item, index ) => el( ItemPanel, { key: index, title: item[ titleKey ] || ( field.one ? 'Slide ' + ( index + 2 ) : 'New link' ), startOpen: ! item[ titleKey ] },
 				field.fields.map( ( sub ) => el( 'div', { key: sub.name, style: { marginBottom: 16 } }, el( Field, { field: sub, value: item[ sub.name ], onChange: ( v ) => replace( index, { [ sub.name ]: v } ) } ) ) ),
 				el( Button, { size: 'small', disabled: index === 0, onClick: () => move( index, -1 ) }, 'Move up' ),
 				el( Button, { size: 'small', disabled: index === list.length - 1, onClick: () => move( index, 1 ) }, 'Move down' ),
 				el( Button, { size: 'small', isDestructive: true, onClick: () => onChange( list.filter( ( _, i ) => i !== index ) ) }, 'Remove' )
 			) ),
-			el( PanelBody, null, el( Button, { variant: 'primary', disabled: list.length >= field.max, onClick: () => onChange( [ ...list, { label: '' } ] ) }, 'Add a link' ) )
+			field.addFirst ? null : el( AddItem, { field, value, onChange } )
 		);
 	}
 
@@ -76,8 +93,9 @@
 				const list = fields.find( ( f ) => f.type === 'items' );
 				return el( Fragment, null,
 					el( InspectorControls, null,
-						el( PanelBody, { title: 'Content' }, simple.map( ( field ) => el( 'div', { key: field.name, style: { marginBottom: 16 } }, el( Field, { field, value: attributes[ field.name ], onChange: ( v ) => setAttributes( { [ field.name ]: v } ) } ) ) ) ),
-						list ? el( Items, { field: list, value: attributes.items, onChange: ( v ) => setAttributes( { items: v } ) } ) : null
+						list?.addFirst ? el( AddItem, { field: list, value: attributes[ list.name ], onChange: ( v ) => setAttributes( { [ list.name ]: v } ) } ) : null,
+						el( PanelBody, list?.addFirst ? { title: 'First slide', key: attributes[ list.name ]?.length ? 'folded' : 'open', initialOpen: ! attributes[ list.name ]?.length } : { title: 'Content' }, simple.map( ( field ) => el( 'div', { key: field.name, style: { marginBottom: 16 } }, el( Field, { field, value: attributes[ field.name ], onChange: ( v ) => setAttributes( { [ field.name ]: v } ) } ) ) ) ),
+						list ? el( Items, { field: list, value: attributes[ list.name ], onChange: ( v ) => setAttributes( { [ list.name ]: v } ) } ) : null
 					),
 					el( 'div', useBlockProps(), el( Disabled, null, el( Preview, { block: name, attributes, httpMethod: 'POST', EmptyResponsePlaceholder: () => el( 'p', { className: 'lc-empty' }, 'Nothing to show yet. Add items in the panel on the right, or in the matching menu on the left of the dashboard.' ) } ) ) )
 				);

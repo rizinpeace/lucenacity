@@ -64,6 +64,58 @@
 		} );
 		document.addEventListener( 'click', ( e ) => { if ( ! e.target.closest( '.lc-nav' ) ) { shut(); } } );
 
+		/* Hero slider. Waits while someone points at or tabs to a slide's button, or has a dialog open; never moves by itself with reduced motion. */
+		$$( '[data-hero]' ).forEach( ( hero ) => {
+			const slides = $$( '.lc-hero__slide', hero );
+			const dots = $$( '[data-go]', hero );
+			const nav = hero.querySelector( '.lc-hero__nav' );
+			const pause = hero.querySelector( '[data-pause]' );
+			const status = hero.querySelector( '[data-hero-status]' );
+			const seconds = Number( hero.dataset.hero );
+			if ( ! nav ) { return; }
+			let now = 0, waited = 0, paused = ! seconds || still.matches, cleanup;
+			nav.hidden = false;
+			pause.hidden = ! seconds;
+			const showState = () => {
+				pause.classList.toggle( 'is-paused', paused );
+				pause.querySelector( '[data-pause-label]' ).textContent = paused ? 'Play slides' : 'Pause slides';
+			};
+			const go = ( to, byHand ) => {
+				const next = ( to + slides.length ) % slides.length;
+				waited = 0;
+				if ( next === now ) { return; }
+				clearTimeout( cleanup );
+				slides.forEach( ( slide, i ) => {
+					slide.classList.toggle( 'was-on', i === now );
+					slide.classList.toggle( 'is-on', i === next );
+				} );
+				dots.forEach( ( dot, i ) => { if ( i === next ) { dot.setAttribute( 'aria-current', 'true' ); } else { dot.removeAttribute( 'aria-current' ); } } );
+				hero.classList.add( 'is-moved' );
+				now = next;
+				cleanup = setTimeout( () => slides.forEach( ( slide ) => slide.classList.remove( 'was-on' ) ), 750 );
+				if ( byHand ) { status.textContent = 'Slide ' + ( now + 1 ) + ' of ' + slides.length + ': ' + ( slides[ now ].querySelector( '.lc-hero__title' )?.textContent || '' ); }
+			};
+			dots.forEach( ( dot, i ) => dot.addEventListener( 'click', () => go( i, true ) ) );
+			$$( '[data-step]', hero ).forEach( ( button ) => button.addEventListener( 'click', () => go( now + Number( button.dataset.step ), true ) ) );
+			pause.addEventListener( 'click', () => { paused = ! paused; waited = 0; showState(); } );
+			let startX = null, startY = 0;
+			hero.addEventListener( 'touchstart', ( e ) => { startX = e.touches.length === 1 ? e.touches[ 0 ].clientX : null; startY = e.touches[ 0 ].clientY; }, { passive: true } );
+			hero.addEventListener( 'touchend', ( e ) => {
+				if ( startX === null ) { return; }
+				const x = e.changedTouches[ 0 ].clientX - startX;
+				if ( Math.abs( x ) > 45 && Math.abs( x ) > 1.5 * Math.abs( e.changedTouches[ 0 ].clientY - startY ) ) { go( now + ( x < 0 ? 1 : -1 ), true ); }
+				startX = null;
+			}, { passive: true } );
+			showState();
+			if ( seconds ) {
+				whenSealDone.then( () => setInterval( () => {
+					const busy = paused || document.hidden || root.classList.contains( 'lc-locked' ) || hero.querySelector( '.lc-hero__slide a:hover, .lc-hero__slide :focus-visible' );
+					waited = busy ? 0 : waited + 1;
+					if ( waited >= seconds ) { go( now + 1 ); }
+				}, 1000 ) );
+			}
+		} );
+
 		/* Project slider arrows. The list also scrolls by touch, wheel and arrow keys. */
 		$$( '[data-slider]' ).forEach( ( section ) => {
 			const list = section.querySelector( '.lc-slider' );

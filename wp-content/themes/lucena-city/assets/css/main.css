@@ -36,6 +36,8 @@ body { overflow-wrap: break-word; padding-bottom: calc(var(--tabs) + env(safe-ar
 :where(.lc-wrap, .lc-panel, .lc-popup, .lc-tabs) :where(ul, ol) { padding: 0; list-style: none; }
 .lc-icon { flex: none; display: block; }
 h1, h2, h3 { text-wrap: balance; }
+/* The parent theme outlines every focused element, even after a mouse click. */
+.wp-site-blocks :focus:not(:focus-visible) { outline: 0; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 :is(.lc-hero, .lc-feature__panel, .lc-footer, .lc-pagehead) :focus-visible { outline-color: var(--cream); }
 .screen-reader-text { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -193,7 +195,7 @@ dialog.is-closing { opacity: 0; transition: opacity var(--fast); }
 .lc-hero__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 48% 78%; }
 .lc-hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3, 8, 31, .2), rgba(3, 8, 31, .78) 55%); }
 .lc-hero__in { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: var(--s4); min-height: clamp(440px, 68svh, 520px); padding-block: var(--s7) 7rem; }
-.lc-hero h1 { max-width: 13em; color: #fff; font-size: var(--fs-display); line-height: 1.08; letter-spacing: -.025em; }
+.lc-hero__title { max-width: 13em; color: #fff; font-size: var(--fs-display); line-height: 1.08; letter-spacing: -.025em; }
 .lc-hero__eyebrow { color: var(--cream); font-size: var(--fs-lead); font-weight: 500; }
 .lc-hero__text { max-width: 34em; font-size: var(--fs-lead); line-height: 1.55; }
 .lc-hero .lc-actions { margin-top: var(--s2); }
@@ -210,6 +212,35 @@ dialog.is-closing { opacity: 0; transition: opacity var(--fast); }
 	.lc-loading .lc-hero__in > * { animation-play-state: paused; }
 	.lc-loaded .lc-hero__in > * { animation-play-state: running; }
 }
+
+/* Hero slider: slides share one grid cell, so the tallest sets the height. The new slide fades in over the old one. */
+.lc-hero__slide { position: relative; isolation: isolate; background: var(--deep); }
+.lc-hero__img.is-top { object-position: 50% 12%; }
+.lc-hero__img.is-middle { object-position: 50% 45%; }
+.lc-hero--slider { display: grid; touch-action: pan-y; }
+.lc-hero--slider > .lc-hero__slide { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr); visibility: hidden; opacity: 0; }
+.lc-hero--slider > .lc-hero__slide.was-on { z-index: 1; visibility: visible; opacity: 1; }
+.lc-hero--slider > .lc-hero__slide.is-on { z-index: 2; visibility: visible; opacity: 1; }
+.lc-hero--slider.is-moved > .lc-hero__slide.is-on { animation: lc-fade 700ms ease both; }
+.lc-hero--slider .lc-hero__in { padding-bottom: 9.5rem; }
+.lc-hero__nav { z-index: 3; grid-area: 1 / 1; align-self: end; padding-bottom: 5.25rem; pointer-events: none; }
+.lc-hero__nav[hidden] { display: none; }
+.lc-hero__nav .lc-wrap { display: flex; align-items: center; gap: var(--s1); }
+.lc-hero__nav button { pointer-events: auto; }
+.lc-hero__nav .lc-iconbtn { color: #fff; }
+.lc-hero__nav .lc-iconbtn:first-child { margin-left: -12px; }
+.lc-hero__nav .lc-iconbtn:hover { background: #fff; color: var(--navy); }
+.lc-hero__nav [data-pause][hidden] { display: none; }
+.lc-hero__nav [data-pause]:not(.is-paused) [data-when="paused"], .lc-hero__nav .is-paused [data-when="playing"] { display: none; }
+.lc-hero__dots { display: flex; }
+.lc-hero__dots button { display: grid; place-items: center; width: 32px; height: 48px; padding: 0; border: 0; background: none; cursor: pointer; }
+.lc-hero__dots button::before { content: ""; width: 10px; height: 10px; border: 2px solid #fff; border-radius: var(--pill); box-sizing: border-box; transition: width var(--fast) var(--ease), background-color var(--fast); }
+.lc-hero__dots [aria-current]::before { width: 24px; background: #fff; }
+@media (max-width: 479.98px) { .lc-hero__arrow { display: none; } }
+@media (min-width: 1024px) { .lc-hero--slider .lc-hero__in { padding-bottom: 11rem; } }
+.lc-hero.is-editing { display: block; }
+.lc-hero.is-editing > .lc-hero__slide { visibility: visible; opacity: 1; }
+.lc-hero.is-editing > .lc-hero__slide + .lc-hero__slide { border-top: 4px solid #fff; }
 
 /* Quick links */
 .lc-quick { position: relative; z-index: 1; margin-top: -4.5rem !important; }

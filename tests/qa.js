@@ -160,6 +160,43 @@ const check = ( name, ok, detail = '' ) => results.push( { name, ok: !! ok, deta
 			await q.goto( base );
 			check( 'page is readable without JavaScript', await q.isVisible( '.lc-cats h2' ) && ! await q.isVisible( '.lc-loader' ) );
 		} )(),
+		( async () => {
+			const p = await open( 1440, 900 );
+			const at = ( q ) => q.evaluate( () => [ ...document.querySelectorAll( '.lc-hero__slide' ) ].findIndex( ( n ) => n.classList.contains( 'is-on' ) ) );
+			await p.addInitScript( () => { sessionStorage.setItem( 'lcSeal', '1' ); } );
+			await p.goto( base );
+			await p.waitForSelector( '#lc-popup[open]', { timeout: 6000 } ).catch( () => {} );
+			check( 'hero waits behind the welcome message', await at( p ) === 0 );
+			await p.keyboard.press( 'Escape' );
+			await p.waitForTimeout( 7200 );
+			check( 'hero moves by itself', await at( p ) === 1, await at( p ) );
+			check( 'only one hero slide can be reached', await p.evaluate( () => [ ...document.querySelectorAll( '.lc-hero__slide' ) ].filter( ( n ) => getComputedStyle( n ).visibility === 'visible' ).length ) === 1 );
+			await p.click( '[data-pause]' );
+			const held = await at( p );
+			await p.waitForTimeout( 6200 );
+			check( 'pause stops the hero', await at( p ) === held && await p.textContent( '[data-pause-label]' ) === 'Play slides' );
+			await p.click( '[data-go="2"]' );
+			check( 'dots choose a slide and announce it', await at( p ) === 2 && /^Slide 3 of 3/.test( await p.textContent( '[data-hero-status]' ) ) );
+			await p.focus( '[data-step="1"]' );
+			await p.keyboard.press( 'Enter' );
+			check( 'next goes round to the first slide', await at( p ) === 0 );
+			await p.click( '[data-step="-1"]' );
+			check( 'previous goes to the last slide', await at( p ) === 2 );
+			check( 'photo-only slide keeps the first headline', await p.evaluate( () => { const t = document.querySelectorAll( '.lc-hero__title' ); return t[ 0 ].textContent === t[ 2 ].textContent; } ) );
+			check( 'hero keeps its height', await p.evaluate( () => new Set( [ ...document.querySelectorAll( '.lc-hero__slide' ) ].map( ( n ) => Math.round( n.offsetHeight ) ) ).size ) === 1 );
+		} )(),
+		( async () => {
+			const p = await open( 375, 812, { hasTouch: true, isMobile: true, reducedMotion: 'reduce' } );
+			await p.goto( base );
+			await p.waitForTimeout( 900 );
+			await p.keyboard.press( 'Escape' );
+			const swipe = ( from, to, dy = 0 ) => p.evaluate( ( [ a, b, d ] ) => { const h = document.querySelector( '[data-hero]' ); const t = ( x, y ) => new Touch( { identifier: 1, target: h, clientX: x, clientY: y } ); h.dispatchEvent( new TouchEvent( 'touchstart', { touches: [ t( a, 300 ) ], changedTouches: [ t( a, 300 ) ] } ) ); h.dispatchEvent( new TouchEvent( 'touchend', { touches: [], changedTouches: [ t( b, 300 + d ) ] } ) ); return [ ...h.querySelectorAll( '.lc-hero__slide' ) ].findIndex( ( n ) => n.classList.contains( 'is-on' ) ); }, [ from, to, dy ] );
+			check( 'swipe left shows the next slide', await swipe( 300, 100 ) === 1 );
+			check( 'swipe right goes back', await swipe( 100, 300 ) === 0 );
+			check( 'scrolling down does not change the slide', await swipe( 200, 140, 200 ) === 0 );
+			await p.waitForTimeout( 6500 );
+			check( 'hero stays still with reduced motion', await p.evaluate( () => document.querySelector( '.lc-hero__slide' ).classList.contains( 'is-on' ) ) );
+		} )(),
 	] ).catch( ( e ) => check( 'interaction script finished', false, e.message.slice( 0, 400 ) ) );
 
 	await browser.close();
