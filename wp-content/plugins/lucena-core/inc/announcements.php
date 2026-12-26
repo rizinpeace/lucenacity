@@ -63,7 +63,7 @@ add_action( 'wp_footer', static function () {
 			<div class="lc-popup__body">
 				<?php if ( $meta( 'ann_label' ) ) : ?><p class="lc-eyebrow"><?php echo esc_html( $meta( 'ann_label' ) ); ?></p><?php endif; ?>
 				<h2 id="lc-popup-title" tabindex="-1"><?php echo esc_html( get_the_title( $post ) ); ?></h2>
-				<div class="lc-popup__text"><?php echo wp_kses_post( do_blocks( $post->post_content ) ); ?></div>
+				<div class="lc-popup__text"><?php echo wp_kses_post( has_blocks( $post ) ? do_blocks( $post->post_content ) : wpautop( $post->post_content ) ); ?></div>
 				<?php if ( $meta( 'ann_signature' ) ) : ?><p class="lc-popup__sign"><?php echo esc_html( $meta( 'ann_signature' ) ); ?></p><?php endif; ?>
 				<div class="lc-actions">
 					<?php if ( $meta( 'ann_link' ) ) : ?><a class="lc-btn" href="<?php echo lucena_url( $meta( 'ann_link' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php echo esc_html( $meta( 'ann_button' ) ?: __( 'Read more', 'lucena-core' ) ); ?></a><?php endif; ?>

@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', static function () {
 	wp_register_script( 'lucena-city-editor', get_stylesheet_directory_uri() . '/assets/js/editor.js', array( 'wp-blocks', 'wp-element', 'wp-block-editor' ), (string) filemtime( get_stylesheet_directory() . '/assets/js/editor.js' ), true );
-	foreach ( array( 'site-header', 'site-footer', 'page-header', 'article-header', 'article-footer', 'news-list', 'not-found' ) as $slug ) {
+	foreach ( array( 'site-header', 'site-footer', 'page-header', 'section-nav', 'article-header', 'article-footer', 'news-list', 'not-found' ) as $slug ) {
 		register_block_type( "lucena-city/$slug", array(
 			'api_version'     => 3,
 			'title'           => ucwords( str_replace( '-', ' ', $slug ) ),
@@ -111,6 +111,21 @@ function lucena_page_banner( string $title, string $text = '', string $extra = '
 function lucena_render_page_header(): void {
 	$id = get_queried_object_id();
 	lucena_page_banner( get_the_title( $id ), has_excerpt( $id ) ? get_the_excerpt( $id ) : '' );
+}
+
+/** Other pages in the same section, at the end of an inside page. */
+function lucena_render_section_nav(): void {
+	$id     = get_queried_object_id();
+	$parent = wp_get_post_parent_id( $id );
+	$pages  = $parent ? get_pages( array( 'parent' => $parent, 'sort_column' => 'menu_order' ) ) : array();
+	if ( count( $pages ) < 2 ) {
+		return;
+	}
+	echo '<nav class="lc-section lc-section--cream lc-also" aria-labelledby="lc-also"><div class="lc-wrap"><h2 id="lc-also">More in ' . esc_html( get_the_title( $parent ) ) . '</h2><ul>';
+	foreach ( $pages as $page ) {
+		echo $page->ID === $id ? '' : '<li><a href="' . esc_url( get_permalink( $page ) ) . '"><span>' . esc_html( get_the_title( $page ) ) . '</span>' . lucena_icon( 'arrow' ) . '</a></li>';
+	}
+	echo '</ul></div></nav>';
 }
 
 function lucena_render_not_found(): void {

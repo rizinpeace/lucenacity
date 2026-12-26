@@ -9,6 +9,24 @@
 | Turn either one off | Set an end date, or switch the announcement to Draft |
 | Flagship projects | Flagship Projects. The excerpt is the card text; Order sets the position |
 | Public documents | Transparency Documents > Add. File, date and year are required; tick a category |
+| Mayor, Vice Mayor, councilors | Officials. "Where to show" decides the page; Order sets the position on it |
+| Offices and their services | Offices. Type one service per line |
+| Events | Events. Past events disappear on their own |
+| Barangays and landmarks | Barangays & Landmarks |
+| Read messages from the contact form | Messages. "Send to the office inbox again" repeats the email |
+| Who receives messages | Website Settings, "Send website messages to" |
 | Address, phone, hotlines | Website Settings |
-| Menus | Appearance > Menus |
+| Menus | Appearance > Menus (Website Managers: Menus) |
 | Official seal | Website Settings, Official city seal. Use a square image at least 512px wide with a transparent background |
+
+## Staff roles
+
+| Role | Can do |
+| --- | --- |
+| Administrator | Everything, including accounts, plugins and design |
+| Website Manager | All content, menus, Website Settings and messages |
+| Editor | All content. No messages, menus or settings |
+| News Publisher | News, events and announcements |
+| Content Contributor | Drafts only; someone else publishes |
+
+Give each person their own account and the smallest role that fits.

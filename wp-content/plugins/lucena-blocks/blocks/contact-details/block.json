@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "lucena/contact-details",
+  "title": "Contact details",
+  "category": "lucena",
+  "icon": "phone",
+  "description": "Address, phone, email and hours from Website Settings.",
+  "textdomain": "lucena-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Contact details"
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": false
+  },
+  "editorScript": "lucena-blocks-editor",
+  "render": "file:./render.php"
+}

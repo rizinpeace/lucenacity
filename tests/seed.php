@@ -33,6 +33,7 @@ $page = static function ( string $title, string $slug, string $content, int $par
 };
 $todo = static fn( string $items, string $source ) => $block( 'lucena/content-needed', array( 'items' => $items, 'source' => $source ) );
 
+$ready = require dirname( __DIR__ ) . '/tools/page-content.php';
 lucena_create_document_categories();
 update_option( 'timezone_string', 'Asia/Manila' );
 update_option( 'default_comment_status', 'closed' );
@@ -81,13 +82,14 @@ foreach ( $tree as $slug => list( $title, $children ) ) {
 		: $block( 'lucena/link-index', array( 'title' => 'In this section', 'items' => $list, 'tone' => 'white' ) );
 	$ids[ $slug ] = $page( $title, $slug, $content, 0, $intro[ $slug ], ++$order );
 	foreach ( $children as $child => $row ) {
-		$ids[ "$slug/$child" ] = $page( $row[0], $child, $todo( $row[1], $row[2] ), $ids[ $slug ], '', ++$order );
+		$ids[ "$slug/$child" ] = $page( $row[0], $child, $ready[ "$slug/$child" ] ?? $todo( $row[1], $row[2] ), $ids[ $slug ], '', ++$order );
 	}
 }
 $ids['news']    = $page( 'News', 'news', '', 0, 'Announcements and stories from the City Government.' );
-$ids['contact'] = $page( 'Contact Us', 'contact', $todo( "Office address, phone numbers and email\nOffice hours\nWhich office should receive website messages", 'City Government' ) );
-$ids['privacy'] = $page( 'Privacy Notice', 'privacy-notice', $todo( "Approved privacy notice\nData protection officer’s contact details", 'Data protection officer' ) );
-$ids['access']  = $page( 'Accessibility', 'accessibility', $todo( 'Approved accessibility statement and a contact for problems', 'City Government' ) );
+$ids['events']  = $page( 'Events', 'events', $ready['events'], 0, 'Public activities of the City Government.' );
+$ids['contact'] = $page( 'Contact Us', 'contact', $ready['contact'], 0, 'Reach the City Government of Lucena.' );
+$ids['privacy'] = $page( 'Privacy Notice', 'privacy-notice', $ready['privacy-notice'] );
+$ids['access']  = $page( 'Accessibility', 'accessibility', $ready['accessibility'] );
 
 $ids['home'] = $page( 'Home', 'home',
 	$block( 'lucena/hero', array(
@@ -161,7 +163,7 @@ $item( $bar, $ids['the-city'], 0, 'icon-city' );
 $item( $bar, $ids['governance'], 0, 'icon-governance' );
 $item( $bar, $ids['business'], 0, 'icon-business' );
 $foot = $menu( 'Footer links', 'footer' );
-foreach ( array( 'the-city', 'governance', 'business', 'transparency', 'news', 'contact', 'privacy', 'access' ) as $key ) {
+foreach ( array( 'the-city', 'governance', 'business', 'transparency', 'news', 'events', 'contact', 'privacy', 'access' ) as $key ) {
 	$item( $foot, $ids[ $key ] );
 }
 wp_delete_post( 1, true );

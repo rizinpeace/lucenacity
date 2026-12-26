@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "lucena/contact-form",
+  "title": "Contact form",
+  "category": "lucena",
+  "icon": "email",
+  "description": "Message form. Messages are stored privately and emailed to the office.",
+  "textdomain": "lucena-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Send a message"
+    },
+    "text": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": false
+  },
+  "editorScript": "lucena-blocks-editor",
+  "render": "file:./render.php"
+}

@@ -3,7 +3,7 @@ const { chromium } = require( 'playwright' );
 const axePath = require.resolve( 'axe-core/axe.min.js', { paths: [ process.cwd(), process.env.QA_MODULES || '.' ] } );
 const base = ( process.argv[ 2 ] || 'http://localhost:8080' ).replace( /\/$/, '' );
 const sizes = [ [ 320, 568 ], [ 375, 812 ], [ 430, 932 ], [ 768, 1024 ], [ 1024, 768 ], [ 1366, 768 ], [ 1440, 900 ], [ 1920, 1080 ] ];
-const pages = [ '/', '/transparency/', '/transparency/?doc_q=zzzz', '/news/', '/sample-headline-2/', '/the-city/', '/business/permits/', '/?s=sample', '/contact/', '/no-such-page/' ];
+const pages = [ '/', '/transparency/', '/transparency/?doc_q=zzzz', '/news/', '/sample-headline-2/', '/the-city/', '/business/permits/', '/?s=sample', '/contact/', '/events/', '/governance/mayor/', '/governance/vice-mayor-and-sangguniang-panlungsod/', '/governance/departments-and-offices/', '/the-city/barangays/', '/the-city/landmarks/', '/privacy-notice/', '/no-such-page/' ];
 const only = process.env.QA_SIZES?.split( ',' ).map( Number );
 const results = [];
 const check = ( name, ok, detail = '' ) => results.push( { name, ok: !! ok, detail } );
@@ -39,7 +39,7 @@ const check = ( name, ok, detail = '' ) => results.push( { name, ok: !! ok, deta
 					spill: all.filter( ( n ) => /^(H1|H2|H3|P|A|BUTTON|STRONG)$/.test( n.tagName ) && n.scrollWidth > n.clientWidth + 2 && getComputedStyle( n ).display !== 'inline' ).map( ( n ) => n.textContent.trim().slice( 0, 40 ) ).slice( 0, 3 ),
 					broken: [ ...document.images ].filter( ( i ) => i.complete && ! i.naturalWidth ).map( ( i ) => i.src ),
 					h1: document.querySelectorAll( 'h1' ).length,
-					small: all.filter( ( n ) => n.matches( 'button, .lc-btn, summary, select, input, .lc-tabs a' ) && ( n.getBoundingClientRect().height < 44 || n.getBoundingClientRect().width < 24 ) ).map( ( n ) => n.className || n.tagName ).slice( 0, 3 ),
+					small: all.filter( ( n ) => n.matches( 'button, .lc-btn, summary, select, input:not([type=checkbox]), .lc-check, .lc-tabs a' ) && ! n.closest( '.lc-hp' ) && ( n.getBoundingClientRect().height < 44 || n.getBoundingClientRect().width < 24 ) ).map( ( n ) => n.className || n.tagName ).slice( 0, 3 ),
 					header: [ ...document.querySelectorAll( '.lc-header__in > *, .lc-header li, .lc-header .lc-btn' ) ].filter( visible ).some( ( n ) => n.getBoundingClientRect().height > n.closest( '.lc-header' ).clientHeight - 6 || ( n.matches( '.lc-btn' ) && n.getBoundingClientRect().height > 52 ) ),
 					links: [ ...document.links ].map( ( a ) => a.href ),
 				};

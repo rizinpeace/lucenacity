@@ -24,6 +24,12 @@
 		'feature-panel': [ text( 'title', 'Heading' ), area( 'text', 'Text' ), text( 'buttonLabel', 'Button' ), link( 'buttonUrl', 'Button link' ), note, items( [ text( 'label', 'Label' ), text( 'text', 'Short description' ), link( 'url', 'Link' ), icon ], 6 ) ],
 		'document-categories': [ text( 'title', 'Heading' ), area( 'text', 'Introduction' ), link( 'pageUrl', 'Page with the document library' ), { name: 'showSearch', label: 'Show the search box', type: 'toggle' } ],
 		'document-library': [ text( 'title', 'Heading' ), number( 'perPage', 'Documents per page', 5, 50 ) ],
+		officials: [ text( 'title', 'Heading' ), { name: 'branch', label: 'Who to show', type: 'select', options: [ { label: 'City Mayor', value: 'mayor' }, { label: 'City Vice Mayor', value: 'vice-mayor' }, { label: 'Sangguniang Panlungsod', value: 'sanggunian' }, { label: 'Other officials', value: 'other' } ] }, area( 'needed', 'What is still needed', 'One item per line. Shown only until the first official is added.' ) ],
+		offices: [ text( 'title', 'Heading' ), area( 'needed', 'What is still needed', 'One item per line. Shown only until the first office is added.' ) ],
+		events: [ text( 'title', 'Heading' ), number( 'count', 'How many to show', 1, 24 ) ],
+		places: [ text( 'title', 'Heading' ), { name: 'kind', label: 'What to show', type: 'select', options: [ { label: 'Barangays', value: 'barangay' }, { label: 'Landmarks', value: 'landmark' } ] }, area( 'needed', 'What is still needed', 'One item per line. Shown only until the first place is added.' ) ],
+		'contact-details': [ text( 'title', 'Heading' ) ],
+		'contact-form': [ text( 'title', 'Heading' ), area( 'text', 'Introduction' ) ],
 		'content-needed': [ text( 'title', 'Title' ), area( 'items', 'What is needed', 'One item per line.' ), text( 'source', 'Who will supply it' ) ],
 	};
 

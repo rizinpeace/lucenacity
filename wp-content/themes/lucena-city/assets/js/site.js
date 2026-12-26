@@ -87,6 +87,63 @@
 			update();
 		} );
 
+		/* Narrow long lists of offices, barangays and landmarks. */
+		$$( '[data-filter]' ).forEach( ( box ) => {
+			const input = box.querySelector( 'input' );
+			const status = box.querySelector( '[role="status"]' );
+			const list = $$( '[data-item]', box.parentElement );
+			const plain = ( text ) => text.normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' ).toLowerCase();
+			const texts = list.map( ( item ) => plain( item.textContent ) );
+			box.hidden = false;
+			input.addEventListener( 'input', () => {
+				const words = plain( input.value ).split( /\s+/ ).filter( Boolean );
+				let shown = 0;
+				list.forEach( ( item, i ) => {
+					item.hidden = ! words.every( ( word ) => texts[ i ].includes( word ) );
+					shown += item.hidden ? 0 : 1;
+				} );
+				status.textContent = words.length ? ( shown ? shown + ' of ' + list.length + ' shown' : 'Nothing matched. Try another word.' ) : '';
+			} );
+		} );
+
+		/* Contact form: send without leaving the page. If anything fails here, the normal form still works. */
+		document.querySelector( '[data-focus]' )?.focus();
+		$$( '[data-message-form]' ).forEach( ( form ) => {
+			const button = form.querySelector( '[type="submit"]' );
+			const alertBox = form.querySelector( '[role="alert"]' );
+			const setError = ( name, text ) => {
+				const field = form.querySelector( '[data-field="' + name + '"]' );
+				if ( ! field ) { return; }
+				const message = field.querySelector( '.lc-error' );
+				message.textContent = text || '';
+				message.hidden = ! text;
+				const control = field.querySelector( 'input, select, textarea' );
+				if ( text ) { control.setAttribute( 'aria-invalid', 'true' ); } else { control.removeAttribute( 'aria-invalid' ); }
+			};
+			const say = ( text ) => { alertBox.textContent = text; alertBox.hidden = ! text; };
+			form.addEventListener( 'input', ( e ) => { const field = e.target.closest( '[data-field]' ); if ( field ) { setError( field.dataset.field, '' ); } } );
+			form.addEventListener( 'submit', async ( e ) => {
+				e.preventDefault();
+				if ( button.getAttribute( 'aria-disabled' ) === 'true' ) { return; }
+				button.setAttribute( 'aria-disabled', 'true' );
+				button.textContent = 'Sending…';
+				say( '' );
+				try {
+					const response = await fetch( form.action, { method: 'POST', body: new FormData( form ), headers: { Accept: 'application/json' }, credentials: 'same-origin' } );
+					const result = await response.json();
+					if ( result.ok && result.next ) { location.assign( result.next ); return; }
+					$$( '[data-field]', form ).forEach( ( field ) => setError( field.dataset.field, result.errors[ field.dataset.field ] ) );
+					say( result.errors.form || 'Please check the marked fields. Nothing has been sent yet.' );
+					( form.querySelector( '[aria-invalid="true"]' ) || alertBox ).focus();
+				} catch ( error ) {
+					say( 'We could not confirm that your message was sent. Check your connection and try again. What you typed is still here.' );
+					alertBox.focus();
+				}
+				button.removeAttribute( 'aria-disabled' );
+				button.textContent = 'Send message';
+			} );
+		} );
+
 		/* Copy link. */
 		$$( '[data-copy]' ).forEach( ( button ) => {
 			if ( ! navigator.clipboard ) { return; }
@@ -105,7 +162,7 @@
 
 		/* Reveal on scroll. Only things still below the screen are hidden, so nothing flashes or gets stuck. */
 		if ( ! still.matches && 'IntersectionObserver' in window ) {
-			const targets = $$( '.lc-head, .lc-quick__grid > li, .lc-project, .lc-story, .lc-index li, .lc-feature__panel, .lc-cats__grid > li, .lc-doc, .lc-todo' ).filter( ( n ) => n.getBoundingClientRect().top > innerHeight );
+			const targets = $$( '.lc-head, .lc-quick__grid > li, .lc-project, .lc-story, .lc-index li, .lc-feature__panel, .lc-cats__grid > li, .lc-doc, .lc-todo, .lc-person, .lc-event, .lc-also li' ).filter( ( n ) => n.getBoundingClientRect().top > innerHeight );
 			const seen = new IntersectionObserver( ( entries ) => entries.forEach( ( entry ) => {
 				if ( entry.isIntersecting || entry.boundingClientRect.top < 0 ) {
 					entry.target.classList.add( 'is-in' );

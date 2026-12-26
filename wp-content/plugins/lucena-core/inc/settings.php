@@ -15,6 +15,10 @@ function lucena_settings_fields(): array {
 		'email'             => array( 'Public email address', 'email', '' ),
 		'hours'             => array( 'Office hours', 'text', 'For example: Monday to Friday, 8:00 AM to 5:00 PM.' ),
 		'hotlines'          => array( 'Emergency hotlines', 'textarea', 'One per line, name then number, separated by a line: Fire Station | 000 0000' ),
+		'form_to'           => array( 'Send website messages to', 'email', 'The office inbox that receives contact form messages. Messages are also kept under Messages.' ),
+		'form_to_business'  => array( 'Send business questions to', 'email', 'Optional. If empty, they go to the address above.' ),
+		'form_confirm'      => array( 'Email a receipt to the sender', 'checkbox', 'Turn on only after email sending has been tested.' ),
+		'form_days'         => array( 'Delete messages after (days)', 'number', 'Personal data should not be kept longer than needed. Ask your data protection officer. Empty means 365.' ),
 		'facebook'          => array( 'Facebook page', 'url', 'Full address, starting with https://' ),
 		'show_placeholders' => array( 'Show "content needed" labels', 'checkbox', 'Use while the site is being prepared. Turn off before launch.' ),
 	);
@@ -28,6 +32,7 @@ function lucena_sanitize_settings( $input ): array {
 		$clean[ $key ] = match ( $field[1] ) {
 			'textarea' => sanitize_textarea_field( $value ),
 			'email'    => sanitize_email( $value ),
+			'number'   => '' === $value ? '' : (string) min( 3650, max( 1, absint( $value ) ) ),
 			'url'      => esc_url_raw( $value, array( 'https' ) ),
 			'checkbox' => $value ? '1' : '',
 			'image'    => wp_attachment_is_image( absint( $value ) ) ? (string) absint( $value ) : '',
@@ -42,11 +47,11 @@ add_action( 'admin_init', static function () {
 } );
 
 add_action( 'admin_menu', static function () {
-	add_menu_page( 'Website Settings', 'Website Settings', 'manage_options', 'lucena-settings', 'lucena_settings_page', 'dashicons-admin-settings', 24 );
+	add_menu_page( 'Website Settings', 'Website Settings', 'manage_lucena_settings', 'lucena-settings', 'lucena_settings_page', 'dashicons-admin-settings', 24 );
 } );
 
 function lucena_settings_page(): void {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( 'manage_lucena_settings' ) ) {
 		return;
 	}
 	echo '<div class="wrap"><h1>Website Settings</h1>';
@@ -75,8 +80,12 @@ function lucena_settings_page(): void {
 	}
 	echo '</table>';
 	submit_button();
-	echo '</form></div>';
+	echo '</form>';
+	do_action( 'lucena_settings_after' );
+	echo '</div>';
 }
+
+add_filter( 'option_page_capability_lucena_settings', static fn() => 'manage_lucena_settings' );
 
 /** Media picker for the seal. */
 add_action( 'admin_enqueue_scripts', static function ( $hook ) {
