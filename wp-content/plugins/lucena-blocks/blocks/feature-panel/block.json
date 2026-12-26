@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "lucena/feature-panel",
+  "title": "Feature panel",
+  "category": "lucena",
+  "icon": "align-pull-left",
+  "description": "Blue panel with a message, a button and related links.",
+  "textdomain": "lucena-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Add a heading"
+    },
+    "text": {
+      "type": "string",
+      "default": ""
+    },
+    "buttonLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "items": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object"
+      }
+    },
+    "note": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": false
+  },
+  "editorScript": "lucena-blocks-editor",
+  "render": "file:./render.php"
+}

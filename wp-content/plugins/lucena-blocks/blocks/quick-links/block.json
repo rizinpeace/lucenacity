@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "lucena/quick-links",
+  "title": "Quick links",
+  "category": "lucena",
+  "icon": "grid-view",
+  "description": "Icon shortcuts to the services people use most.",
+  "textdomain": "lucena-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "How can we help you today?"
+    },
+    "items": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": false
+  },
+  "editorScript": "lucena-blocks-editor",
+  "render": "file:./render.php"
+}

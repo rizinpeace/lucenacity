@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "lucena/link-index",
+  "title": "Link list",
+  "category": "lucena",
+  "icon": "list-view",
+  "description": "Heading with a list of large links.",
+  "textdomain": "lucena-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Add a heading"
+    },
+    "text": {
+      "type": "string",
+      "default": ""
+    },
+    "items": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object"
+      }
+    },
+    "tone": {
+      "type": "string",
+      "default": "cream"
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": false
+  },
+  "editorScript": "lucena-blocks-editor",
+  "render": "file:./render.php"
+}

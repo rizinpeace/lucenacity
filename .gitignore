@@ -1,0 +1,14 @@
+# WordPress core and local environment
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/plugins/advanced-custom-fields*/
+.env
+.env.*
+*.log
+*.sql
+node_modules/
+/tests/output/
+.DS_Store

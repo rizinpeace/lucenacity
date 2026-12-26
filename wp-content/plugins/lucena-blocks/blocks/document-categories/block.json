@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "lucena/document-categories",
+  "title": "Document categories",
+  "category": "lucena",
+  "icon": "category",
+  "description": "Transparency categories with document counts and a search box.",
+  "textdomain": "lucena-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Transparency"
+    },
+    "text": {
+      "type": "string",
+      "default": ""
+    },
+    "pageUrl": {
+      "type": "string",
+      "default": "/transparency/"
+    },
+    "showSearch": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": false
+  },
+  "editorScript": "lucena-blocks-editor",
+  "render": "file:./render.php"
+}
