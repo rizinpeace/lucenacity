@@ -57,3 +57,13 @@ function lucena_breadcrumbs(): array {
 	}
 	return $trail;
 }
+
+/**
+ * Hosting caches pages for a week unless told otherwise, which would hide new announcements.
+ * Let the CDN keep a page for one minute and make browsers check for updates.
+ */
+add_action( 'send_headers', static function () {
+	if ( ! is_user_logged_in() && ! headers_sent() ) {
+		header( 'Cache-Control: public, max-age=0, s-maxage=60, must-revalidate' );
+	}
+} );

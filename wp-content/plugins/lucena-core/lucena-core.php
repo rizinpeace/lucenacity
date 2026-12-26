@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lucena Core
  * Description: Content types, fields, website settings and announcements for the Lucena City Government website.
- * Version: 0.2.0
+ * Version: 0.2.1
  * Requires at least: 7.2
  * Requires PHP: 8.1
  * Text Domain: lucena-core
