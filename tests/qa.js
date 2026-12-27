@@ -54,7 +54,7 @@ const check = ( name, ok, detail = '' ) => results.push( { name, ok: !! ok, deta
 			check( `controls are 44px tall ${ at }`, ! layout.small.length, layout.small.join() );
 			if ( [ 320, 768, 1440 ].includes( width ) ) {
 				// The pinned header and bottom bar cover whatever scrolls behind them; unpin them so axe measures the links themselves.
-				await page.addStyleTag( { content: '.lc-header,.lc-tabs{position:static!important}' } );
+				await page.addStyleTag( { content: '.lc-header{position:relative!important}.lc-tabs{position:static!important}' } );
 				await page.addScriptTag( { path: axePath } );
 				const found = await page.evaluate( () => window.axe.run( document, { runOnly: [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice' ] } ).then( ( r ) => r.violations.map( ( v ) => v.id + ': ' + v.nodes.slice( 0, 2 ).map( ( n ) => n.target.join( ' ' ) + ' ' + ( n.any[ 0 ]?.message || '' ) ).join( ' ; ' ) ) ) );
 				check( `axe ${ at }`, ! found.length, found.join( '\n      ' ) );
@@ -122,6 +122,14 @@ const check = ( name, ok, detail = '' ) => results.push( { name, ok: !! ok, deta
 			await p.waitForURL( /s=sample/ );
 			check( 'site search works', /result/.test( await p.textContent( '.lc-pagehead' ) ) );
 			await p.goto( base );
+			const headerColor = () => p.evaluate( () => getComputedStyle( document.querySelector( '.lc-header' ) ).backgroundColor );
+			check( 'header is see-through at the top', /rgba\(12, 22, 112/.test( await headerColor() ), await headerColor() );
+			await p.evaluate( () => scrollTo( { top: 300, behavior: 'instant' } ) );
+			await p.waitForTimeout( 500 );
+			check( 'header is white after scrolling', await headerColor() === 'rgb(255, 255, 255)', await headerColor() );
+			await p.evaluate( () => scrollTo( { top: 0, behavior: 'instant' } ) );
+			await p.waitForTimeout( 500 );
+			check( 'header is see-through again at the top', /rgba\(12, 22, 112/.test( await headerColor() ) );
 			const before = await p.evaluate( () => document.querySelector( '.lc-slider' ).scrollLeft );
 			await p.click( '[data-next]' );
 			await p.waitForTimeout( 900 );

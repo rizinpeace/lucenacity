@@ -10,10 +10,6 @@
   "attributes": {
     "title": {
       "type": "string",
-      "default": "Flagship projects"
-    },
-    "text": {
-      "type": "string",
       "default": ""
     },
     "count": {

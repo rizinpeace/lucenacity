@@ -62,6 +62,14 @@
     "focus": {
       "type": "string",
       "default": "bottom"
+    },
+    "center": {
+      "type": "boolean",
+      "default": false
+    },
+    "overlay": {
+      "type": "boolean",
+      "default": true
     }
   },
   "supports": {

@@ -41,6 +41,7 @@ function lucena_search_form( string $id ): string {
 function lucena_render_site_header(): void {
 	?>
 	<a class="lc-skip" href="#content">Skip to main content</a>
+	<?php echo lucena_announcement_bar(); ?>
 	<div class="lc-header">
 		<div class="lc-wrap lc-header__in">
 			<?php echo lucena_brand(); ?>
@@ -49,7 +50,6 @@ function lucena_render_site_header(): void {
 			<a class="lc-btn lc-header__contact" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact us</a>
 		</div>
 	</div>
-	<?php echo lucena_announcement_bar(); ?>
 	<dialog class="lc-search" id="lc-search" aria-label="Search">
 		<div class="lc-wrap lc-search__in"><?php echo lucena_search_form( 'lc-s' ); ?><button type="button" class="lc-iconbtn" data-close><?php echo lucena_icon( 'close' ); ?><span class="screen-reader-text">Close search</span></button></div>
 	</dialog>

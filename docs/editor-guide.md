@@ -3,12 +3,12 @@
 | To change | Go to |
 | --- | --- |
 | Homepage sections | Pages > Home, click a section, use the panel on the right |
-| Homepage hero slider | Pages > Home, click the hero, then "Add a slide" in the panel on the right. A slide with only a photo keeps the first slide's words. Up to six slides |
+| Homepage hero slider | Pages > Home, click the hero, then "Add a slide" in the panel on the right. A slide with only a photo keeps the first slide's words. Up to six slides. Each slide can center its text, and turn the blue overlay off to show the photo's own colours |
 | News | Posts > Add. Choose a category, add a featured image, write a short excerpt. "Stick to the top" makes it the lead story |
 | Announcement bar | Announcements > Add, "Bar at the top of every page", then set the dates |
 | Mayor's welcome message | Announcements > Add, "Welcome pop-up on the homepage". Add the photo as the featured image, then the name, button, dates and how often it shows |
 | Turn either one off | Set an end date, or switch the announcement to Draft |
-| Flagship projects | Flagship Projects. The excerpt is the card text; Order sets the position |
+| Flagship projects | Flagship Projects. The featured image fills the card (portrait crops work best); Order sets the position |
 | Public documents | Transparency Documents > Add. File, date and year are required; tick a category |
 | Mayor, Vice Mayor, councilors | Officials. "Where to show" decides the page; Order sets the position on it |
 | Offices and their services | Offices. Type one service per line |

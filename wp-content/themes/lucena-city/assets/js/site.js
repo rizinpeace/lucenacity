@@ -64,6 +64,16 @@
 		} );
 		document.addEventListener( 'click', ( e ) => { if ( ! e.target.closest( '.lc-nav' ) ) { shut(); } } );
 
+		/* The header over the hero turns white as soon as the page moves. */
+		const header = document.querySelector( '.lc-over .lc-header' );
+		const main = document.getElementById( 'content' );
+		if ( header && main ) {
+			const paint = () => header.classList.toggle( 'is-solid', main.getBoundingClientRect().top < header.getBoundingClientRect().top - 8 );
+			addEventListener( 'scroll', paint, { passive: true } );
+			addEventListener( 'resize', paint );
+			paint();
+		}
+
 		/* Hero slider. Waits while someone points at or tabs to a slide's button, or has a dialog open; never moves by itself with reduced motion. */
 		$$( '[data-hero]' ).forEach( ( hero ) => {
 			const slides = $$( '.lc-hero__slide', hero );

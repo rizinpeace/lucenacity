@@ -11,8 +11,8 @@ foreach ( $blocks as &$block ) {
 	if ( 'lucena/hero' === $block['blockName'] ) {
 		$block['attrs']['seconds'] = 5;
 		$block['attrs']['slides']  = array(
-			array( 'eyebrow' => 'Sample slide', 'heading' => '[Sample] A second headline that is a little longer than the first one', 'text' => 'Supporting text goes here, in one or two short sentences.', 'imageId' => $photos[1], 'focus' => 'top', 'buttonLabel' => 'Read more', 'buttonUrl' => '/news/' ),
-			array( 'imageId' => $photos[2] ),
+			array( 'eyebrow' => 'Sample slide', 'heading' => '[Sample] A second headline that is a little longer than the first one', 'text' => 'Supporting text goes here, in one or two short sentences.', 'imageId' => $photos[1], 'focus' => 'top', 'center' => true, 'overlay' => false, 'buttonLabel' => 'Read more', 'buttonUrl' => '/news/' ),
+			array( 'imageId' => $photos[2], 'overlay' => false ),
 		);
 	}
 }

@@ -9,15 +9,16 @@ $keys   = array( 'eyebrow', 'heading', 'text', 'imageId', 'buttonLabel', 'button
 $blank  = array_fill_keys( $keys, '' );
 $first  = array_intersect_key( $attributes, $blank ) + $blank;
 $focus  = static fn( $value ) => in_array( $value, array( 'top', 'bottom' ), true ) ? $value : 'middle';
-$slides = array( $first + array( 'focus' => $focus( $attributes['focus'] ), 'note' => $attributes['note'] ) );
+$slides = array( $first + array( 'focus' => $focus( $attributes['focus'] ), 'center' => ! empty( $attributes['center'] ), 'overlay' => ! empty( $attributes['overlay'] ), 'note' => $attributes['note'] ) );
 foreach ( array_slice( is_array( $attributes['slides'] ) ? $attributes['slides'] : array(), 0, 5 ) as $extra ) {
-	$place = array( 'focus' => $focus( $extra['focus'] ?? '' ) );
-	$extra = array_filter( array_intersect_key( is_array( $extra ) ? $extra : array(), $blank ), static fn( $value ) => is_scalar( $value ) && '' !== trim( (string) $value ) && 0 !== $value );
+	$extra = is_array( $extra ) ? $extra : array();
+	$place = array( 'focus' => $focus( $extra['focus'] ?? '' ), 'center' => ! empty( $extra['center'] ), 'overlay' => ! empty( $extra['overlay'] ?? true ) );
+	$extra = array_filter( array_intersect_key( $extra, $blank ), static fn( $value ) => is_scalar( $value ) && '' !== trim( (string) $value ) && 0 !== $value );
 	if ( ! $extra ) {
 		continue;
 	}
 	// A slide with only a photo keeps the first slide's words and buttons.
-	$slides[] = array( 'imageId' ) === array_keys( $extra ) ? $extra + $place + $slides[0] : $extra + $place + $blank + array( 'note' => '' );
+	$slides[] = array( 'imageId' ) === array_keys( $extra ) ? $extra + array( 'center' => $place['center'] || $slides[0]['center'] ) + $place + $slides[0] : $extra + $place + $blank + array( 'note' => '' );
 }
 $total   = count( $slides );
 $many    = $total > 1;
@@ -34,7 +35,7 @@ if ( $many ) {
 		$img = $s['imageId'] ? wp_get_attachment_image( (int) $s['imageId'], 'full', false, array( 'class' => 'lc-hero__img is-' . $s['focus'], 'loading' => $i ? 'lazy' : 'eager', 'fetchpriority' => $i ? 'low' : 'high', 'decoding' => 'async', 'sizes' => '(min-width: 1024px) 68vw, 100vw' ) ) : '';
 		$tag = $i ? 'h2' : 'h1';
 		?>
-	<div class="lc-hero__slide<?php echo $i ? '' : ' is-on'; ?>"<?php echo $many ? ' role="group" aria-roledescription="slide" aria-label="' . esc_attr( ( $i + 1 ) . ' of ' . $total ) . '"' : ''; ?>>
+	<div class="lc-hero__slide<?php echo ( $i ? '' : ' is-on' ) . ( $s['center'] ? ' is-center' : '' ) . ( $s['overlay'] ? '' : ' is-clear' ); ?>"<?php echo $many ? ' role="group" aria-roledescription="slide" aria-label="' . esc_attr( ( $i + 1 ) . ' of ' . $total ) . '"' : ''; ?>>
 		<?php echo $img ? '<div class="lc-hero__media">' . $img . '</div>' : ''; ?>
 		<div class="lc-wrap lc-hero__in">
 			<?php if ( $s['eyebrow'] ) : ?><p class="lc-hero__eyebrow"><?php echo esc_html( $s['eyebrow'] ); ?></p><?php endif; ?>

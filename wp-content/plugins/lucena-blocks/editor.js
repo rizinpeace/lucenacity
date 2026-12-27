@@ -15,12 +15,12 @@
 	const icon = { name: 'icon', label: 'Icon', type: 'icon' };
 	const note = text( 'note', 'Staff note', 'Shown only while "content needed" labels are on.' );
 
-	const heroFields = [ text( 'eyebrow', 'Small text above the headline' ), area( 'heading', 'Headline', 'Best under 70 characters.' ), area( 'text', 'Supporting text' ), { name: 'imageId', label: 'Photo', type: 'image', help: 'Landscape, at least 1920 pixels wide.' }, { name: 'focus', label: 'Part of the photo to keep in view', type: 'select', options: [ { label: 'Middle', value: '' }, { label: 'Top', value: 'top' }, { label: 'Bottom', value: 'bottom' } ] }, text( 'buttonLabel', 'First button' ), link( 'buttonUrl', 'First button link' ), text( 'button2Label', 'Second button' ), link( 'button2Url', 'Second button link' ) ];
+	const heroFields = [ text( 'eyebrow', 'Small text above the headline' ), area( 'heading', 'Headline', 'Best under 70 characters.' ), area( 'text', 'Supporting text' ), { name: 'imageId', label: 'Photo', type: 'image', help: 'Landscape, at least 1920 pixels wide.' }, { name: 'focus', label: 'Part of the photo to keep in view', type: 'select', options: [ { label: 'Middle', value: '' }, { label: 'Top', value: 'top' }, { label: 'Bottom', value: 'bottom' } ] }, { name: 'overlay', label: 'Blue overlay on the photo', type: 'toggle', fallback: true, help: 'Turn off to show the photo in its own colours.' }, { name: 'center', label: 'Center the text', type: 'toggle' }, text( 'buttonLabel', 'First button' ), link( 'buttonUrl', 'First button link' ), text( 'button2Label', 'Second button' ), link( 'button2Url', 'Second button link' ) ];
 
 	const blocks = {
 		hero: [ ...heroFields, note, { name: 'autoplay', label: 'Change slides automatically', type: 'toggle' }, number( 'seconds', 'Seconds on each slide', 5, 20 ), { name: 'slides', type: 'items', fields: heroFields, max: 5, titleKey: 'heading', one: 'slide', addFirst: true, help: 'Add slides to turn this into a slider. New slides appear below the first one. A slide with only a photo keeps the first slide’s words.' } ],
 		'quick-links': [ text( 'title', 'Heading' ), items( [ text( 'label', 'Label' ), link( 'url', 'Link' ), icon ], 8 ) ],
-		projects: [ text( 'title', 'Heading' ), area( 'text', 'Introduction' ), number( 'count', 'How many to show', 3, 24 ) ],
+		projects: [ text( 'title', 'Heading', 'Leave empty to show no heading.' ), number( 'count', 'How many to show', 3, 24 ) ],
 		news: [ text( 'title', 'Heading' ), number( 'count', 'How many to show', 1, 7 ) ],
 		'link-index': [ text( 'title', 'Heading' ), area( 'text', 'Introduction' ), { name: 'tone', label: 'Background', type: 'select', options: [ { label: 'Soft cream', value: 'cream' }, { label: 'White', value: 'white' } ] }, items( [ text( 'label', 'Label' ), text( 'text', 'Short description' ), link( 'url', 'Link' ) ], 10 ) ],
 		'feature-panel': [ text( 'title', 'Heading' ), area( 'text', 'Text' ), text( 'buttonLabel', 'Button' ), link( 'buttonUrl', 'Button link' ), note, items( [ text( 'label', 'Label' ), text( 'text', 'Short description' ), link( 'url', 'Link' ), icon ], 6 ) ],
@@ -40,7 +40,7 @@
 		switch ( field.type ) {
 			case 'area': return el( TextareaControl, { label: field.label, help: field.help, value: value ?? '', onChange, __nextHasNoMarginBottom: true } );
 			case 'number': return el( RangeControl, { ...shared, min: field.min, max: field.max } );
-			case 'toggle': return el( ToggleControl, { label: field.label, checked: !! value, onChange, __nextHasNoMarginBottom: true } );
+			case 'toggle': return el( ToggleControl, { label: field.label, checked: !! ( value ?? field.fallback ), help: field.help, onChange, __nextHasNoMarginBottom: true } );
 			case 'select': return el( SelectControl, { ...shared, options: field.options } );
 			case 'icon': return el( SelectControl, { ...shared, options: [ { label: 'None', value: '' }, ...config.icons.map( ( name ) => ( { label: name, value: name } ) ) ] } );
 			case 'image': return el( MediaUploadCheck, null, el( MediaUpload, { allowedTypes: [ 'image' ], value, onSelect: ( media ) => onChange( media.id ), render: ( { open } ) => el( 'div', null,

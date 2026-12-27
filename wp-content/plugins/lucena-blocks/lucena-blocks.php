@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lucena Blocks
  * Description: Page-building blocks for the Lucena City Government website.
- * Version: 0.4.0
+ * Version: 0.5.0
  * Requires at least: 7.2
  * Requires PHP: 8.1
  * Requires Plugins: lucena-core

@@ -98,6 +98,7 @@ $ids['home'] = $page( 'Home', 'home',
 		'buttonLabel' => 'About the city', 'buttonUrl' => '/the-city/', 'button2Label' => 'Offices and departments', 'button2Url' => '/governance/departments-and-offices/',
 		'note' => 'Headline and photo need city approval',
 	) )
+	. $block( 'lucena/projects' )
 	. $block( 'lucena/quick-links', array( 'items' => array(
 		array( 'label' => 'Register or renew a business', 'url' => '/business/permits/', 'icon' => 'store' ),
 		array( 'label' => 'Online payment', 'url' => '/business/online-payment/', 'icon' => 'peso' ),
@@ -106,7 +107,6 @@ $ids['home'] = $page( 'Home', 'home',
 		array( 'label' => 'Ordinances', 'url' => '/transparency/?doc_cat=ordinances-and-resolutions#documents', 'icon' => 'document' ),
 		array( 'label' => 'Offices', 'url' => '/governance/departments-and-offices/', 'icon' => 'governance' ),
 	) ) )
-	. $block( 'lucena/projects' )
 	. $block( 'lucena/news' )
 	. $block( 'lucena/link-index', array( 'title' => 'Get to know Lucena City', 'text' => 'Its history, its economy, and the places and communities that make it home.', 'items' => array(
 		array( 'label' => 'History', 'url' => '/the-city/history/' ), array( 'label' => 'Economy', 'url' => '/the-city/economy/' ), array( 'label' => 'Location and Geography', 'url' => '/the-city/geography/' ), array( 'label' => 'Barangays', 'url' => '/the-city/barangays/' ), array( 'label' => 'Landmarks', 'url' => '/the-city/landmarks/' ),

@@ -58,6 +58,15 @@ add_action( 'wp_head', static function () {
 	}
 }, 2 );
 
+/** The header lies over the hero when a page opens with one. */
+add_filter( 'body_class', static function ( $classes ) {
+	$post = is_singular() ? get_queried_object() : null;
+	if ( $post instanceof WP_Post && str_starts_with( ltrim( $post->post_content ), '<!-- wp:lucena/hero' ) && is_front_page() ) {
+		$classes[] = 'lc-over';
+	}
+	return $classes;
+} );
+
 add_action( 'wp_body_open', static function () {
 	if ( is_front_page() ) {
 		printf( '<div class="lc-loader" aria-hidden="true"><div class="lc-loader__seal"><svg viewBox="0 0 160 160" fill="none"><circle class="lc-loader__track" cx="80" cy="80" r="74"/><circle class="lc-loader__ring" cx="80" cy="80" r="74"/></svg><img src="%s" alt="" width="124" height="124"></div></div>', esc_url( lucena_seal_url() ) );
