@@ -30,6 +30,7 @@ if ( $many ) {
 // phpcs:disable WordPress.Security.EscapeOutput -- images, icons and URLs are escaped by their helpers.
 ?>
 <section <?php echo get_block_wrapper_attributes( $wrapper ); ?>>
+	<?php if ( ! $editing && function_exists( 'lucena_header_over' ) && lucena_header_over() ) : ?><div class="lc-hero__top"><?php echo lucena_announcement_bar(); ?></div><?php endif; ?>
 	<?php
 	foreach ( $slides as $i => $s ) :
 		$img = $s['imageId'] ? wp_get_attachment_image( (int) $s['imageId'], 'full', false, array( 'class' => 'lc-hero__img is-' . $s['focus'], 'loading' => $i ? 'lazy' : 'eager', 'fetchpriority' => $i ? 'low' : 'high', 'decoding' => 'async', 'sizes' => '(min-width: 1024px) 68vw, 100vw' ) ) : '';

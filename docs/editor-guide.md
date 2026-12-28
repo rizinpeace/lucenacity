@@ -8,7 +8,7 @@
 | Announcement bar | Announcements > Add, "Bar at the top of every page", then set the dates |
 | Mayor's welcome message | Announcements > Add, "Welcome pop-up on the homepage". Add the photo as the featured image, then the name, button, dates and how often it shows |
 | Turn either one off | Set an end date, or switch the announcement to Draft |
-| Flagship projects | Flagship Projects. The featured image fills the card (portrait crops work best); Order sets the position |
+| Flagship projects | Flagship Projects. The featured image fills the card. If you write an excerpt, it shows on white under the photo (up to about 130 characters); Order sets the position |
 | Public documents | Transparency Documents > Add. File, date and year are required; tick a category |
 | Mayor, Vice Mayor, councilors | Officials. "Where to show" decides the page; Order sets the position on it |
 | Offices and their services | Offices. Type one service per line |

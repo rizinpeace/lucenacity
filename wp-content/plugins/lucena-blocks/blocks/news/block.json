@@ -10,7 +10,7 @@
   "attributes": {
     "title": {
       "type": "string",
-      "default": "What’s new in Lucena"
+      "default": "Latest News"
     },
     "count": {
       "type": "number",

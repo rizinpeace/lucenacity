@@ -59,13 +59,11 @@ add_action( 'wp_head', static function () {
 }, 2 );
 
 /** The header lies over the hero when a page opens with one. */
-add_filter( 'body_class', static function ( $classes ) {
-	$post = is_singular() ? get_queried_object() : null;
-	if ( $post instanceof WP_Post && str_starts_with( ltrim( $post->post_content ), '<!-- wp:lucena/hero' ) && is_front_page() ) {
-		$classes[] = 'lc-over';
-	}
-	return $classes;
-} );
+function lucena_header_over(): bool {
+	$post = is_front_page() && is_singular() ? get_queried_object() : null;
+	return $post instanceof WP_Post && str_starts_with( ltrim( $post->post_content ), '<!-- wp:lucena/hero' );
+}
+add_filter( 'body_class', static fn( $classes ) => lucena_header_over() ? array_merge( $classes, array( 'lc-over' ) ) : $classes );
 
 add_action( 'wp_body_open', static function () {
 	if ( is_front_page() ) {
