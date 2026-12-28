@@ -23,7 +23,7 @@ foreach ( array_slice( is_array( $attributes['slides'] ) ? $attributes['slides']
 $total   = count( $slides );
 $many    = $total > 1;
 $editing = wp_is_serving_rest_request(); // The editor shows every slide, one under the other.
-$wrapper = array( 'class' => 'lc-hero' . ( $many ? ' lc-hero--slider' : '' ) . ( $editing ? ' is-editing' : '' ) );
+$wrapper = array( 'class' => 'lc-hero' . ( $many ? ' lc-hero--slider' : '' ) . ( $many && empty( $attributes['controls'] ) ? ' lc-hero--bare' : '' ) . ( $editing ? ' is-editing' : '' ) );
 if ( $many ) {
 	$wrapper += array( 'aria-roledescription' => 'carousel', 'aria-label' => 'Highlights', 'data-hero' => $attributes['autoplay'] ? (string) max( 5, min( 20, (int) $attributes['seconds'] ) ) : '0' );
 }

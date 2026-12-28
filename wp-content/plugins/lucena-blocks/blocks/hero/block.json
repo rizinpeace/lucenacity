@@ -59,6 +59,10 @@
       "type": "number",
       "default": 7
     },
+    "controls": {
+      "type": "boolean",
+      "default": true
+    },
     "focus": {
       "type": "string",
       "default": "bottom"

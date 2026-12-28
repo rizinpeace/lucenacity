@@ -82,6 +82,7 @@
 			const pause = hero.querySelector( '[data-pause]' );
 			const status = hero.querySelector( '[data-hero-status]' );
 			const seconds = Number( hero.dataset.hero );
+			const bare = hero.classList.contains( 'lc-hero--bare' ); // Buttons hidden: pointing at the words holds the slide, and a swipe stops the slider.
 			if ( ! nav ) { return; }
 			let now = 0, waited = 0, paused = ! seconds || still.matches, cleanup;
 			nav.hidden = false;
@@ -113,13 +114,16 @@
 			hero.addEventListener( 'touchend', ( e ) => {
 				if ( startX === null ) { return; }
 				const x = e.changedTouches[ 0 ].clientX - startX;
-				if ( Math.abs( x ) > 45 && Math.abs( x ) > 1.5 * Math.abs( e.changedTouches[ 0 ].clientY - startY ) ) { go( now + ( x < 0 ? 1 : -1 ), true ); }
+				if ( Math.abs( x ) > 45 && Math.abs( x ) > 1.5 * Math.abs( e.changedTouches[ 0 ].clientY - startY ) ) {
+					go( now + ( x < 0 ? 1 : -1 ), true );
+					if ( bare ) { paused = true; showState(); }
+				}
 				startX = null;
 			}, { passive: true } );
 			showState();
 			if ( seconds ) {
 				whenSealDone.then( () => setInterval( () => {
-					const busy = paused || document.hidden || root.classList.contains( 'lc-locked' ) || hero.querySelector( '.lc-hero__slide a:hover, .lc-hero__slide :focus-visible' );
+					const busy = paused || document.hidden || root.classList.contains( 'lc-locked' ) || hero.querySelector( '.lc-hero__slide a:hover, .lc-hero__slide :focus-visible' ) || ( bare && hero.querySelector( '.lc-hero__in > :hover' ) );
 					waited = busy ? 0 : waited + 1;
 					if ( waited >= seconds ) { go( now + 1 ); }
 				}, 1000 ) );
