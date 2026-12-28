@@ -17,6 +17,8 @@
 | Read messages from the contact form | Messages. "Send to the office inbox again" repeats the email |
 | Who receives messages | Website Settings, "Send website messages to" |
 | Address, phone, hotlines | Website Settings |
+| Website search (hidden for now) | Website Settings, "Show the website search" |
+| Links in the bar at the bottom of phones | Appearance > Menus, the menu used for the phone bar. Up to five |
 | Menus | Appearance > Menus (Website Managers: Menus) |
 | Official seal | Website Settings, Official city seal. Use a square image at least 512px wide with a transparent background |
 

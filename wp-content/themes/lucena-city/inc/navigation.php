@@ -82,12 +82,12 @@ function lucena_panel_menu(): string {
 
 function lucena_bottom_bar(): string {
 	$html = '';
-	foreach ( array_slice( lucena_menu_tree( 'mobile' ), 0, 4 ) as $node ) {
+	foreach ( array_slice( lucena_menu_tree( 'mobile' ), 0, 5 ) as $node ) {
 		// A section tab stays lit on its inside pages.
 		$path   = (string) wp_parse_url( $node['url'], PHP_URL_PATH );
 		$here   = (string) wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH );
 		$inside = $node['current'] || ( strlen( $path ) > 1 && str_starts_with( $here, $path ) );
 		$html  .= sprintf( '<li><a href="%s"%s%s>%s<span>%s</span></a></li>', esc_url( $node['url'] ), $inside ? ' class="is-active"' : '', $node['current'] ? ' aria-current="page"' : '', lucena_icon( $node['icon'] ?: 'document' ), esc_html( $node['label'] ) );
 	}
-	return '<nav class="lc-tabs" aria-label="Quick navigation"><ul>' . $html . '<li><button type="button" data-open="lc-panel" aria-haspopup="dialog">' . lucena_icon( 'more' ) . '<span>More</span></button></li></ul></nav>';
+	return '<nav class="lc-tabs" aria-label="Quick navigation"><ul>' . $html . '</ul></nav>';
 }

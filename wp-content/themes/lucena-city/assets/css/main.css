@@ -89,6 +89,7 @@ a:hover > .lc-icon:last-child { transform: translateX(4px); }
 .lc-brand strong { line-height: 1.25; font-size: 1.375rem; font-weight: 700; letter-spacing: -.015em; }
 .lc-brand--light strong { font-size: 1rem; font-weight: 600; }
 .lc-brand--light, .lc-brand--light small { color: #fff; }
+.lc-burger { margin-right: -10px; }
 .lc-nav, .lc-header__contact { display: none; white-space: nowrap; }
 .lc-sub { white-space: normal; }
 @media (max-width: 359.98px) { .lc-brand small { display: none; } }
@@ -583,13 +584,13 @@ dialog.is-closing { opacity: 0; transition: opacity var(--fast); }
 
 /* Phone bottom bar */
 .lc-tabs { position: fixed; inset: auto 0 0; z-index: 30; padding-bottom: env(safe-area-inset-bottom, 0px); border-top: 1px solid var(--line); background: #fff; }
-.lc-tabs ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 640px; margin-inline: auto; }
+.lc-tabs ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 640px; margin-inline: auto; }
 .lc-tabs :is(a, button) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 100%; height: var(--tabs); padding: 0; border: 0; background: none; color: var(--muted); font: 500 0.75rem/1.2 var(--wp--preset--font-family--poppins); letter-spacing: -.01em; text-decoration: none; cursor: pointer; }
 .lc-tabs :is(a, button):focus-visible { outline-offset: -4px; }
 .lc-tabs .lc-icon { box-sizing: content-box; padding: 3px 14px; border-radius: var(--pill); transition: background-color var(--fast), color var(--fast); }
 .lc-tabs .is-active { color: var(--navy); font-weight: 600; }
 .lc-tabs .is-active .lc-icon { background: var(--navy); color: #fff; }
-@media (min-width: 1240px) { .lc-tabs { display: none; } }
+@media (min-width: 1240px) { .lc-tabs, .lc-burger { display: none; } }
 @media (max-width: 359.98px) { .lc-tabs :is(a, button) { font-size: 0.6875rem; letter-spacing: -.03em; } .lc-quick__panel { padding-inline: var(--s2); } .lc-quick a { padding-inline: 0; font-size: 0.8125rem; } }
 /* Very short screens (zoomed in, or a phone on its side): don't let fixed bars cover the page. */
 @media (max-height: 420px) { .lc-header { position: relative; top: 0; } .lc-tabs { position: static; } body { padding-bottom: 0; } }

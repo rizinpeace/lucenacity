@@ -38,24 +38,33 @@ function lucena_search_form( string $id ): string {
 	return '<form class="lc-searchbox" role="search" aria-label="Website" action="' . esc_url( home_url( '/' ) ) . '" method="get"><label class="screen-reader-text" for="' . esc_attr( $id ) . '">Search the website</label><input id="' . esc_attr( $id ) . '" type="search" name="s" maxlength="100" value="' . esc_attr( get_search_query( false ) ) . '" placeholder="Search the website"><button type="submit" class="lc-iconbtn">' . lucena_icon( 'search' ) . '<span class="screen-reader-text">Search</span></button></form>';
 }
 
+/** The website search is off until it is turned on under Website Settings. */
+function lucena_search_on(): bool {
+	return '1' === lucena_setting( 'show_search' );
+}
+
 function lucena_render_site_header(): void {
+	$search = lucena_search_on();
 	?>
 	<a class="lc-skip" href="#content">Skip to main content</a>
 	<div class="lc-header">
 		<div class="lc-wrap lc-header__in">
 			<?php echo lucena_brand(); ?>
 			<nav class="lc-nav" aria-label="Main"><?php echo lucena_desktop_menu(); ?></nav>
-			<button type="button" class="lc-iconbtn" data-open="lc-search" aria-haspopup="dialog"><?php echo lucena_icon( 'search' ); ?><span class="screen-reader-text">Search</span></button>
+			<?php if ( $search ) : ?><button type="button" class="lc-iconbtn" data-open="lc-search" aria-haspopup="dialog"><?php echo lucena_icon( 'search' ); ?><span class="screen-reader-text">Search</span></button><?php endif; ?>
+			<button type="button" class="lc-iconbtn lc-burger" data-open="lc-panel" aria-haspopup="dialog"><?php echo lucena_icon( 'more', 28 ); ?><span class="screen-reader-text">Menu</span></button>
 			<a class="lc-btn lc-header__contact" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact us</a>
 		</div>
 	</div>
 	<?php echo lucena_header_over() ? '' : lucena_announcement_bar(); // Over a hero, the hero block prints it. ?>
+	<?php if ( $search ) : ?>
 	<dialog class="lc-search" id="lc-search" aria-label="Search">
 		<div class="lc-wrap lc-search__in"><?php echo lucena_search_form( 'lc-s' ); ?><button type="button" class="lc-iconbtn" data-close><?php echo lucena_icon( 'close' ); ?><span class="screen-reader-text">Close search</span></button></div>
 	</dialog>
+	<?php endif; ?>
 	<dialog class="lc-panel" id="lc-panel" aria-labelledby="lc-panel-title">
 		<div class="lc-panel__head"><h2 id="lc-panel-title">Menu</h2><button type="button" class="lc-iconbtn" data-close><?php echo lucena_icon( 'close' ); ?><span class="screen-reader-text">Close menu</span></button></div>
-		<?php echo lucena_search_form( 'lc-s2' ); ?>
+		<?php echo $search ? lucena_search_form( 'lc-s2' ) : ''; ?>
 		<nav aria-label="Full menu"><?php echo lucena_panel_menu(); ?></nav>
 		<a class="lc-btn lc-btn--wide" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact us</a>
 	</dialog>
@@ -129,7 +138,7 @@ function lucena_render_section_nav(): void {
 }
 
 function lucena_render_not_found(): void {
-	lucena_page_banner( 'We can’t find that page', 'It may have moved, or the address may be mistyped. Try a search, or go back to the homepage.', lucena_search_form( 'lc-404' ) );
+	lucena_page_banner( 'We can’t find that page', 'It may have moved, or the address may be mistyped. ' . ( lucena_search_on() ? 'Try a search, or go back to the homepage.' : 'Use the menu, or go back to the homepage.' ), lucena_search_on() ? lucena_search_form( 'lc-404' ) : '' );
 	echo '<div class="lc-wrap lc-section"><a class="lc-btn" href="' . esc_url( home_url( '/' ) ) . '">Go to the homepage</a></div>';
 }
 

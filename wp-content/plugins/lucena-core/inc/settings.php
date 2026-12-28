@@ -20,6 +20,7 @@ function lucena_settings_fields(): array {
 		'form_confirm'      => array( 'Email a receipt to the sender', 'checkbox', 'Turn on only after email sending has been tested.' ),
 		'form_days'         => array( 'Delete messages after (days)', 'number', 'Personal data should not be kept longer than needed. Ask your data protection officer. Empty means 365.' ),
 		'facebook'          => array( 'Facebook page', 'url', 'Full address, starting with https://' ),
+		'show_search'       => array( 'Show the website search', 'checkbox', 'Adds the search icon to the header and a search box to the menu. The search for transparency documents always stays.' ),
 		'show_placeholders' => array( 'Show "content needed" labels', 'checkbox', 'Use while the site is being prepared. Turn off before launch.' ),
 	);
 }
