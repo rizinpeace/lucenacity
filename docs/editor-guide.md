@@ -3,7 +3,7 @@
 | To change | Go to |
 | --- | --- |
 | Homepage sections | Pages > Home, click a section, use the panel on the right |
-| Homepage hero slider | Pages > Home, click the hero, then "Add a slide" in the panel on the right. A slide with only a photo keeps the first slide's words. Up to six slides. Each slide can center its text, and turn the blue overlay off to show the photo's own colours. To hide the arrows, dots and pause button, turn off "Show the arrows, dots and pause button" under Slider settings |
+| Homepage hero slider | Pages > Home, click the hero, then "Add a slide" in the panel on the right. A slide with only a photo keeps the first slide's words. Up to six slides. Each slide can center its text, and turn the blue overlay off to show the photo's own colours. To hide the arrows, dots and pause button, turn off "Show the arrows, dots and pause button" under Slider settings. To change the gap above the project cards, use Spacing |
 | News | Posts > Add. Choose a category, add a featured image, write a short excerpt. "Stick to the top" makes it the lead story |
 | Announcement bar | Announcements > Add, "Bar at the top of every page", then set the dates |
 | Mayor's welcome message | Announcements > Add, "Welcome pop-up on the homepage". Add the photo as the featured image, then the name, button, dates and how often it shows |

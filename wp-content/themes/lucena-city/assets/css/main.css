@@ -225,9 +225,9 @@ dialog.is-closing { opacity: 0; transition: opacity var(--fast); }
 
 /* The flagship projects stand on the lower part of the hero, where the blue fades to white. */
 :root { --card-h: 20rem; }
-.lc-hero:has(+ .lc-projects) .lc-hero__in { padding-bottom: calc(var(--card-h) + 8rem); }
-@media (min-width: 1024px) { .lc-hero:has(+ .lc-projects) .lc-hero__in { padding-bottom: calc(var(--card-h) + 10rem); } }
-.lc-hero--slider:not(.lc-hero--bare):has(+ .lc-projects) .lc-hero__in { padding-bottom: calc(var(--card-h) + 10.5rem); }
+.lc-hero:has(+ .lc-projects) .lc-hero__in { padding-bottom: calc(var(--card-h) + 4rem + .6 * var(--gap, 160px)); }
+@media (min-width: 1024px) { .lc-hero:has(+ .lc-projects) .lc-hero__in { padding-bottom: calc(var(--card-h) + 4rem + var(--gap, 160px)); } }
+.lc-hero--slider:not(.lc-hero--bare):has(+ .lc-projects) .lc-hero__in { padding-bottom: calc(var(--card-h) + 4rem + max(6.5rem, var(--gap, 160px))); }
 .lc-hero:has(+ .lc-projects) .lc-hero__nav { padding-bottom: calc(var(--card-h) + 5.5rem); }
 .lc-hero:has(+ .lc-projects) .lc-hero__media::after { --fade: linear-gradient(0deg, #fff 1.5rem, rgba(255, 255, 255, .78) 6.5rem, rgba(255, 255, 255, .3) 14rem, rgba(255, 255, 255, 0) 22rem), linear-gradient(0deg, rgba(70, 82, 205, .85) 8rem, rgba(50, 62, 180, 0) 28rem); }
 /* Keep the photo above the cards, so its subject isn't hidden behind them. */

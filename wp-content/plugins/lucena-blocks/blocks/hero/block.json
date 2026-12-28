@@ -59,6 +59,10 @@
       "type": "number",
       "default": 7
     },
+    "gap": {
+      "type": "number",
+      "default": 160
+    },
     "controls": {
       "type": "boolean",
       "default": true

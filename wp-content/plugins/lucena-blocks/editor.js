@@ -18,7 +18,7 @@
 	const heroFields = [ text( 'eyebrow', 'Small text above the headline' ), area( 'heading', 'Headline', 'Best under 70 characters.' ), area( 'text', 'Supporting text' ), { name: 'imageId', label: 'Photo', type: 'image', help: 'Landscape, at least 1920 pixels wide.' }, { name: 'focus', label: 'Part of the photo to keep in view', type: 'select', options: [ { label: 'Middle', value: '' }, { label: 'Top', value: 'top' }, { label: 'Bottom', value: 'bottom' } ] }, { name: 'overlay', label: 'Blue overlay on the photo', type: 'toggle', fallback: true, help: 'Turn off to show the photo in its own colours.' }, { name: 'center', label: 'Center the text', type: 'toggle' }, text( 'buttonLabel', 'First button' ), link( 'buttonUrl', 'First button link' ), text( 'button2Label', 'Second button' ), link( 'button2Url', 'Second button link' ) ];
 
 	const blocks = {
-		hero: [ ...heroFields, note, { name: 'autoplay', label: 'Change slides automatically', type: 'toggle', slider: true }, { ...number( 'seconds', 'Seconds on each slide', 5, 20 ), slider: true }, { name: 'controls', label: 'Show the arrows, dots and pause button', type: 'toggle', slider: true, help: 'When off, keep “Change slides automatically” on, or people using a mouse only see the first slide. Phones can still swipe. The buttons appear for people who move around with the keyboard.' }, { name: 'slides', type: 'items', fields: heroFields, max: 5, titleKey: 'heading', one: 'slide', addFirst: true, help: 'Add slides to turn this into a slider. New slides appear below the first one. A slide with only a photo keeps the first slide’s words.' } ],
+		hero: [ ...heroFields, note, { name: 'autoplay', label: 'Change slides automatically', type: 'toggle', slider: true }, { ...number( 'seconds', 'Seconds on each slide', 5, 20 ), slider: true }, { name: 'controls', label: 'Show the arrows, dots and pause button', type: 'toggle', slider: true, help: 'When off, keep “Change slides automatically” on, or people using a mouse only see the first slide. Phones can still swipe. The buttons appear for people who move around with the keyboard.' }, { ...number( 'gap', 'Space above the project cards', 40, 240 ), spacing: true, help: 'In pixels, on a computer. Phones and tablets use a little over half. It shows on the page, not in this editor.' }, { name: 'slides', type: 'items', fields: heroFields, max: 5, titleKey: 'heading', one: 'slide', addFirst: true, help: 'Add slides to turn this into a slider. New slides appear below the first one. A slide with only a photo keeps the first slide’s words.' } ],
 		'quick-links': [ text( 'title', 'Heading' ), items( [ text( 'label', 'Label' ), link( 'url', 'Link' ), icon ], 8 ) ],
 		projects: [ text( 'title', 'Heading', 'Leave empty to show no heading.' ), number( 'count', 'How many to show', 3, 24 ) ],
 		news: [ text( 'title', 'Heading' ), number( 'count', 'How many to show', 1, 7 ) ],
@@ -89,7 +89,8 @@
 		const name = 'lucena/' + slug;
 		registerBlockType( name, {
 			edit( { attributes, setAttributes } ) {
-				const simple = fields.filter( ( f ) => f.type !== 'items' && ! f.slider );
+				const simple = fields.filter( ( f ) => f.type !== 'items' && ! f.slider && ! f.spacing );
+				const spacing = fields.filter( ( f ) => f.spacing );
 				const slider = fields.filter( ( f ) => f.slider );
 				const row = ( field ) => el( 'div', { key: field.name, style: { marginBottom: 16 } }, el( Field, { field, value: attributes[ field.name ], onChange: ( v ) => setAttributes( { [ field.name ]: v } ) } ) );
 				const list = fields.find( ( f ) => f.type === 'items' );
@@ -97,6 +98,7 @@
 					el( InspectorControls, null,
 						list?.addFirst ? el( AddItem, { field: list, value: attributes[ list.name ], onChange: ( v ) => setAttributes( { [ list.name ]: v } ) } ) : null,
 						slider.length && attributes[ list.name ]?.length ? el( PanelBody, { title: 'Slider settings' }, slider.map( row ) ) : null,
+						spacing.length ? el( PanelBody, { title: 'Spacing' }, spacing.map( row ) ) : null,
 						el( PanelBody, list?.addFirst ? { title: 'First slide', key: attributes[ list.name ]?.length ? 'folded' : 'open', initialOpen: ! attributes[ list.name ]?.length } : { title: 'Content' }, simple.map( row ) ),
 						list ? el( Items, { field: list, value: attributes[ list.name ], onChange: ( v ) => setAttributes( { [ list.name ]: v } ) } ) : null
 					),
