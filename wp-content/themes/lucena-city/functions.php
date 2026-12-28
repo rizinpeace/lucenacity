@@ -22,8 +22,8 @@ add_action( 'admin_notices', static function () {
 
 add_action( 'after_setup_theme', static function () {
 	register_nav_menus( array(
-		'primary' => 'Main menu (desktop, and the More panel on phones)',
-		'mobile'  => 'Phone bottom bar (up to 4 items)',
+		'primary' => 'Main menu (desktop, and the menu panel on phones)',
+		'mobile'  => 'Phone bottom bar (up to 5 items)',
 		'footer'  => 'Footer links',
 	) );
 	add_theme_support( 'editor-styles' );
