@@ -294,8 +294,8 @@ dialog.is-closing { opacity: 0; transition: opacity var(--fast); }
 .lc-hero + .lc-quick { position: relative; z-index: 1; margin-top: -4.5rem !important; }
 
 /* Quick links */
-.lc-quick { padding-bottom: var(--section); }
-.lc-hero + .lc-quick { padding-bottom: 0; }
+.lc-quick { position: relative; z-index: 1; padding-bottom: var(--section); }
+.lc-quick:has(+ .lc-news), .lc-hero + .lc-quick { padding-bottom: 0; }
 .lc-quick__panel { padding: var(--s5) var(--s4) var(--s4); border-radius: var(--r-lg); background: #fff; box-shadow: var(--lift); }
 .lc-quick h2 { margin: 0 var(--s2) var(--s4); font-size: 1.125rem; }
 .lc-quick__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 88px), 1fr)); gap: var(--s2); }
